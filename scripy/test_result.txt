@@ -1,0 +1,26 @@
+=== Grading HTML (curl_cffi) ===
+status=200, len=28600
+side__price: []
+euro: [NOT_FOUND]
+
+=== API Tests ===
+
+GET grading -> 400
+  {"code":"rest_missing_callback_param","message":"Par\u00e1metro(s) que falta(n): model","data":{"status":400,"params":["model"]}}
+
+GET grading/68399 -> 200
+  {"Id":250,"Name":"!MediaMarkt Mobiles \/ Tablets \/ iPods","Questions":[{"Id":0,"Name":"\u00bfEl terminal se enciende y permanece encendido sin cargador?","Label":"Enciende","Info":"<p>&nbsp;<\/p>","InfoCards":[{"Id":0,"Label":"Info card 209","Text":"<p><strong><span>&nbsp;Todos los criterios se deben cumplir antes de seleccionar SI<\/span><\/strong><\/p>\n<ul>\n    <li><span>El dispositivo puede encender y apagar<\/span><\/li>\n    <li><span>El dispositivo permite ir a la pantalla principal o ajustar el men\u00fa<\/span><\/li>\n    <li><span>El dispositivo comienza a cargarse cuando el cargador est\u00e1 conectado<\/span><\/li>\n    <li><span>El dispositivo funciona sin cargador<\/span><\/li>\n<\/ul>\n<p><br><\/p>\n<p><strong style=\"\" color:=\"\" #000000;=\"\" font-family:=\"\" 'open=\"
+
+GET grading?modelId=68399 -> 400
+  {"code":"rest_missing_callback_param","message":"Par\u00e1metro(s) que falta(n): model","data":{"status":400,"params":["model"]}}
+
+=== POST Tests ===
+
+POST grading {'modelId': 68399} -> 200
+  {"price":"Valor de tu antiguo dispositivo es de 553 \u20ac","bonus":null,"element":"\n<form class=\"grading\" action=\"\/\" method=\"post\">\n            \n    \n    \n<div id=\"accordion-status\" aria-live=\"polite\" class=\"visually-hidden\"><\/div>\n\n<div class=\"accordion js-accordion-group  questions grading__questions\">\n                        <div class=\"accordion__item js-accordion is-open\" id=\"\">\n                <button \n                    class=\"accordion__header js-accordion-control\" \n                    id=\"-button\" \n                    aria-expanded=\"true\" \n                    aria-controls=\"-content\"\n                >\n                    <div class=\"accordion__title h4\">\u00bfEl terminal se enciende y permanece encendido sin cargador?<\/div>\n        
+
+POST grading {'modelId': '68399'} -> 200
+  {"price":"Valor de tu antiguo dispositivo es de 553 \u20ac","bonus":null,"element":"\n<form class=\"grading\" action=\"\/\" method=\"post\">\n            \n    \n    \n<div id=\"accordion-status\" aria-live=\"polite\" class=\"visually-hidden\"><\/div>\n\n<div class=\"accordion js-accordion-group  questions grading__questions\">\n                        <div class=\"accordion__item js-accordion is-open\" id=\"\">\n                <button \n                    class=\"accordion__header js-accordion-control\" \n                    id=\"-button\" \n                    aria-expanded=\"true\" \n                    aria-controls=\"-content\"\n                >\n                    <div class=\"accordion__title h4\">\u00bfEl terminal se enciende y permanece encendido sin cargador?<\/div>\n        
+
+POST step-search {'step': 'items', 'group': 1, 'manufacturer': 116} -> 200
+  {"key":"items","url":"https:\/\/vendermovil.mediamarkt.es\/trade-in-grading\/","models":[{"Id":71807,"ItemVariantType":1,"ItemId":57013,"ItemName":"iPhone Air","ProductName":"Apple iPhone Air","ProductCode":"MG2N4ZD\/A,MG2L4ZD\/A,MG2M4ZD\/A,MG2P4ZD\/A,3P152ZF\/A,3P149ZF\/A,3P150ZF\/A,3P151ZF\/A","ProductNameShort":"Apple iPhone Air 256GB","ItemGroupId":1,"ManufacturerId":116,"Price":593,"CurrencyIsoCode":"EUR","CurrencySymbol":"\u20ac","ExchangeRate":1,"PictureUrl":"https:\/\/d33jui1kdiur6e.cloudfront.net\/imagestorage\/ItemsPicture\/Apple%20iPhone%2017%20Air.png","OfferedPrice":688,"LastModified":"2026-02-02T10:48:28.3311656","SubItems":[{"Id":71807,"ItemVariantType":1,"ItemId":57013,"ItemName":"iPhone Air","ProductName":"Apple iPhone Air 256GB","ProductCode":"MG2N4ZD\/A,MG2L4ZD\/A,MG2M4Z

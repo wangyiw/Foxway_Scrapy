@@ -1,0 +1,82 @@
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+.card {
+  @apply bg-gray-900 rounded-xl shadow-xl border border-gray-800 overflow-hidden;
+}
+
+.card-header {
+  @apply flex items-center justify-between p-6 border-b border-gray-800;
+}
+
+.brand-grid {
+  @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 p-6;
+}
+
+.brand-item {
+  @apply flex items-center gap-2 p-3 rounded-lg border border-gray-700 bg-gray-800 cursor-pointer transition-all hover:border-blue-500 hover:bg-gray-700;
+}
+
+.brand-item-selected {
+  @apply border-blue-500 bg-blue-900/20;
+}
+
+.checkbox {
+  @apply w-4 h-4 rounded border-gray-600 text-blue-500 focus:ring-blue-500 focus:ring-offset-gray-900;
+}
+
+.btn-primary {
+  @apply flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+}
+
+.btn-secondary {
+  @apply flex items-center justify-center gap-2 px-4 py-2 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+}
+
+.btn-danger {
+  @apply flex items-center justify-center gap-2 px-6 py-3 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+}
+
+.btn-success {
+  @apply flex items-center justify-center gap-2 px-6 py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+}
+
+.error-banner {
+  @apply flex items-center gap-3 p-4 mb-6 bg-red-900/20 border border-red-500 rounded-lg text-red-400;
+}
+
+.stats-grid {
+  @apply grid grid-cols-2 gap-4 p-4 bg-gray-800 rounded-lg;
+}
+
+.stat-item {
+  @apply text-center;
+}
+
+.stat-label {
+  @apply text-sm text-gray-400 mb-1;
+}
+
+.stat-value {
+  @apply text-2xl font-bold;
+}
+
+.progress-bar {
+  @apply w-full h-2 bg-gray-700 rounded-full overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-300;
+}
+
+@media (max-width: 640px) {
+  .brand-grid {
+    @apply grid-cols-1;
+  }
+  
+  .stats-grid {
+    @apply grid-cols-1;
+  }
+}

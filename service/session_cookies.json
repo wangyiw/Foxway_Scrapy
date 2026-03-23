@@ -1,0 +1,52 @@
+[
+    {
+        "domain": "vendermovil.mediamarkt.es",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "wp-wpml_current_language",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": false,
+        "session": true,
+        "storeId": null,
+        "value": "es"
+    },
+    {
+        "domain": "vendermovil.mediamarkt.es",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "PHPSESSID",
+        "path": "/",
+        "sameSite": null,
+        "secure": false,
+        "session": true,
+        "storeId": null,
+        "value": "ishg6jddtmiifbb611qnfatjsg"
+    },
+    {
+        "domain": "vendermovil.mediamarkt.es",
+        "expirationDate": 1774584369.747389,
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "AWSALB",
+        "path": "/",
+        "sameSite": null,
+        "secure": false,
+        "session": false,
+        "storeId": null,
+        "value": "7E7XDwZXtAhj7TKqfwai4s9Yl91zZ+lOHwGEHhZ30IQcjezNmNwgcN0a4UxtrGmKqlpwQik8wSFvD3H9WC5fLEhCZFiF7NaxjPZkzbZzs7dXKzT9ZTgE2eJlOLFw"
+    },
+    {
+        "domain": "vendermovil.mediamarkt.es",
+        "expirationDate": 1774584369.747489,
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "AWSALBCORS",
+        "path": "/",
+        "sameSite": "no_restriction",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "7E7XDwZXtAhj7TKqfwai4s9Yl91zZ+lOHwGEHhZ30IQcjezNmNwgcN0a4UxtrGmKqlpwQik8wSFvD3H9WC5fLEhCZFiF7NaxjPZkzbZzs7dXKzT9ZTgE2eJlOLFw"
+    }
+]

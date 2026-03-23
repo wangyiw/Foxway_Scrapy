@@ -1,0 +1,28 @@
+[project]
+name = "lingguang"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.128.0",
+    "google-genai>=1.57.0",
+    "langchain-core>=0.3.0",
+    "langchain-google-genai>=2.0.0",
+    "langchain-openai>=0.3.0",
+    "openai>=2.15.0",
+    "python-dotenv>=1.0.0",
+    "uvicorn>=0.40.0",
+    "selenium>=4.15.0",
+    "beautifulsoup4>=4.12.0",
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "webdriver-manager>=4.0.0",
+    "requests>=2.31.0",
+    "curl-cffi>=0.14.0",
+    "flask>=3.1.3",
+    "flask-cors>=6.0.2",
+]
+
+[tool.setuptools]
+packages = ["app"]

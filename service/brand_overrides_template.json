@@ -1,0 +1,9 @@
+{
+  "_comment": "品牌 ID 手动配置文件（用于搜索接口无法获取的品牌）",
+  "_usage": "将此文件重命名为 brand_overrides.json 并填入对应的品牌 ID",
+  "_how_to_get_id": "运行脚本后，查看日志中 '搜索参数 xxx 返回结果键' 的输出，找到对应品牌的 value 值",
+  
+  "vivo": null,
+  "tcl": null,
+  "honor": null
+}
