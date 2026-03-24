@@ -239,11 +239,21 @@ scraper_manager = ScraperManager()
 async def get_brands():
     """获取所有可用品牌列表"""
     try:
-        project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        output_dir = os.path.join(project_dir, 'service')
-        scraper = MobileSearch(output_dir=output_dir)
-        
-        brands = scraper.ALL_BRANDS
+        brands = [
+            'Apple',
+            'Samsung',
+            'Oneplus',
+            'Google',
+            'OPPO',
+            'Xiaomi',
+            'Motorola',
+            'Asus',
+            'Realme',
+            'ZTE',
+            'vivo',
+            'TCL',
+            'Honor'
+        ]
         return BrandsResponse(success=True, brands=brands)
     except Exception as e:
         logger.error(f"获取品牌列表失败: {e}")
