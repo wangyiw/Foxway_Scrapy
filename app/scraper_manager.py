@@ -33,7 +33,7 @@ class ScraperManager:
         self.task_thread: Optional[threading.Thread] = None
         self.lock = threading.Lock()
     
-    def start_scraping(self, brands: List[str], scrape_all_sku: bool, sku_file: Optional[str] = None):
+    def start_scraping(self, brands: List[str]):
         """启动抓取任务"""
         with self.lock:
             if self.task_status['running']:
@@ -53,30 +53,24 @@ class ScraperManager:
             
             self.task_thread = threading.Thread(
                 target=self._run_scraping_task,
-                args=(brands, scrape_all_sku, sku_file),
+                args=(brands,),
                 daemon=True
             )
             self.task_thread.start()
             
             return {'success': True, 'message': '任务已启动'}
     
-    def _run_scraping_task(self, brands: List[str], scrape_all_sku: bool, sku_file: Optional[str]):
+    def _run_scraping_task(self, brands: List[str]):
         """后台运行抓取任务"""
         try:
             project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             output_dir = os.path.join(project_dir, 'service')
             
-            if sku_file:
-                sku_file_path = os.path.join(project_dir, sku_file)
-            else:
-                sku_file_path = None
+            self.scraper = MobileSearch(output_dir=output_dir)
+            self.scraper.reset_current_task()
             
-            self.scraper = MobileSearch(output_dir=output_dir, sku_file=sku_file_path)
-            
-            if scrape_all_sku and sku_file_path:
-                self._scrape_by_sku_list(sku_file_path)
-            else:
-                self._scrape_by_brands(brands)
+            # 直接按品牌抓取所有SKU和价格
+            self._scrape_by_brands(brands)
             
             with self.lock:
                 self.task_status['completed'] = True
@@ -95,7 +89,7 @@ class ScraperManager:
         with self.lock:
             self.task_status['message'] = '获取品牌列表...'
         
-        self.scraper.done_keys = self.scraper.load_existing_records()
+        self.scraper.done_keys = set()
         self.scraper.brand_overrides = self.scraper.load_brand_overrides()
         self.scraper.session = self.scraper.create_session()
         
@@ -133,7 +127,8 @@ class ScraperManager:
         with self.lock:
             self.task_status['total'] = len(sku_list)
         
-        self.scraper.done_keys = self.scraper.load_existing_records()
+        self.scraper.reset_current_task()
+        self.scraper.done_keys = set()
         self.scraper.brand_overrides = self.scraper.load_brand_overrides()
         self.scraper.session = self.scraper.create_session()
         

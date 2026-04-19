@@ -7,7 +7,6 @@ import './App.css';
 function App() {
   const [brands, setBrands] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [scrapeAllSku, setScrapeAllSku] = useState(false);
   const [status, setStatus] = useState<ScraperStatus>({
     running: false,
     progress: 0,
@@ -83,15 +82,15 @@ function App() {
   };
 
   const handleStart = async () => {
-    if (!scrapeAllSku && selectedBrands.length === 0) {
-      setError('请至少选择一个品牌或启用"抓取全部SKU"');
+    if (selectedBrands.length === 0) {
+      setError('请至少选择一个品牌');
       return;
     }
 
     try {
       setLoading(true);
       setError(null);
-      const response = await scraperApi.startScraping(selectedBrands, scrapeAllSku);
+      const response = await scraperApi.startScraping(selectedBrands);
       
       if (response.success) {
         setStatus(prev => ({ ...prev, running: true, message: '任务已启动' }));
@@ -209,7 +208,7 @@ function App() {
                       type="checkbox"
                       checked={selectedBrands.includes(brand)}
                       onChange={() => handleBrandToggle(brand)}
-                      disabled={loading || status.running || scrapeAllSku}
+                      disabled={loading || status.running}
                       className="checkbox"
                     />
                     <span className="text-sm font-medium">{brand}</span>
@@ -217,23 +216,6 @@ function App() {
                 ))}
               </div>
 
-              <div className="mt-4 p-4 bg-gray-800 rounded-lg">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={scrapeAllSku}
-                    onChange={(e) => setScrapeAllSku(e.target.checked)}
-                    disabled={loading || status.running}
-                    className="checkbox"
-                  />
-                  <div>
-                    <div className="text-white font-medium">抓取全部SKU</div>
-                    <div className="text-sm text-gray-400">
-                      按照 sku.md 文件中的顺序抓取所有SKU（忽略品牌选择）
-                    </div>
-                  </div>
-                </label>
-              </div>
             </div>
           </div>
 
@@ -247,7 +229,7 @@ function App() {
                 {!status.running ? (
                   <button
                     onClick={handleStart}
-                    disabled={loading || (!scrapeAllSku && selectedBrands.length === 0)}
+                    disabled={loading || selectedBrands.length === 0}
                     className="btn-primary w-full"
                   >
                     <Play className="w-5 h-5" />

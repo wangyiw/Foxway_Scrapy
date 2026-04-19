@@ -31,7 +31,7 @@ app.add_middleware(
 
 @app.get("/health")
 def health():
-    print("Lingguang AI Health check")
+    print("Health check")
     return {"status": "ok"}
 
 if __name__ == "__main__":

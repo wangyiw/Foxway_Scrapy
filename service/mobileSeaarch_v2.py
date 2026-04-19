@@ -104,6 +104,7 @@ class MobileSearch:
         self.brand_overrides: Dict[str, int] = {}
         self.csv_header_written = os.path.exists(self.output_csv)
         self.search_delay_seconds = 0.05
+        self.current_records: List[Dict[str, str]] = []
         
         # 批量写入缓存（当前默认即时写入，保留字段以兼容旧逻辑）
         self.write_buffer: List[Dict[str, str]] = []
@@ -189,9 +190,30 @@ class MobileSearch:
             logger.error(f"读取历史记录失败: {e}")
         
         return done
+
+    def reset_current_task(self) -> None:
+        """重置当前任务输出状态"""
+        self.done_keys = set()
+        self.current_records = []
+        self.write_buffer = []
+        self.csv_header_written = False
+
+        for file_path in [self.output_csv, self.output_xlsx]:
+            if os.path.exists(file_path):
+                try:
+                    os.remove(file_path)
+                except PermissionError as e:
+                    logger.error(f"删除旧文件失败（文件被占用）: {e}")
+                    raise
+                except Exception as e:
+                    logger.error(f"删除旧文件失败: {e}")
+                    raise
     
     def append_record_to_csv(self, record: Dict[str, str]) -> None:
         """追加单条记录到CSV（即时写入）"""
+        normalized_record = {k: record.get(k, "") for k in self.CSV_COLUMNS}
+        self.current_records.append(normalized_record)
+
         max_retries = 3
         for attempt in range(max_retries):
             try:
@@ -200,7 +222,7 @@ class MobileSearch:
                     if not self.csv_header_written:
                         writer.writeheader()
                         self.csv_header_written = True
-                    writer.writerow({k: record.get(k, "") for k in self.CSV_COLUMNS})
+                    writer.writerow(normalized_record)
                 return
             except PermissionError as e:
                 if attempt < max_retries - 1:
@@ -210,6 +232,8 @@ class MobileSearch:
                     logger.error(f"保存记录失败（文件被占用），请关闭CSV文件: {e}")
             except Exception as e:
                 logger.error(f"保存记录失败: {e}")
+                if self.current_records:
+                    self.current_records.pop()
                 return
     
     def flush_buffer(self) -> None:
@@ -245,20 +269,19 @@ class MobileSearch:
                 break
     
     def convert_csv_to_xlsx(self) -> None:
-        """转换CSV为XLSX"""
-        if not os.path.exists(self.output_csv):
-            logger.warning(f"未找到CSV文件，跳过XLSX转换")
+        """将当前任务结果转换为XLSX"""
+        if not self.current_records:
+            logger.warning("当前任务没有可导出的记录，跳过XLSX转换")
             return
         
         try:
             workbook = Workbook()
             worksheet = workbook.active
             worksheet.title = "mobile_prices"
-            
-            with open(self.output_csv, "r", encoding="utf-8-sig", newline="") as f:
-                reader = csv.reader(f)
-                for row in reader:
-                    worksheet.append(row)
+            worksheet.append(self.CSV_COLUMNS)
+
+            for record in self.current_records:
+                worksheet.append([record.get(column, "") for column in self.CSV_COLUMNS])
             
             workbook.save(self.output_xlsx)
             logger.info(f"已生成 XLSX: {self.output_xlsx}")
@@ -772,7 +795,7 @@ class MobileSearch:
         logger.info(f"目标品牌: {', '.join(final_brands)}")
         logger.info("=" * 60)
         
-        self.done_keys = self.load_existing_records()
+        self.reset_current_task()
         self.brand_overrides = self.load_brand_overrides()
         self.session = self.create_session()
         
@@ -821,7 +844,7 @@ class MobileSearch:
         self.flush_buffer()
         
         logger.info("=" * 60)
-        logger.info(f"完成：新增 {total_new} 条 | 跳过 {total_skip} 条 | CSV已累计 {len(self.done_keys)} 条")
+        logger.info(f"完成：新增 {total_new} 条 | 跳过 {total_skip} 条 | 本次结果 {len(self.current_records)} 条")
         logger.info("=" * 60)
         
         self.convert_csv_to_xlsx()
@@ -945,7 +968,7 @@ class MobileSearch:
             return
         
         # 初始化
-        self.done_keys = self.load_existing_records()
+        self.reset_current_task()
         self.brand_overrides = self.load_brand_overrides()
         self.session = self.create_session()
         
@@ -1027,9 +1050,9 @@ class MobileSearch:
                     self.append_record_to_csv(record)
                     self.done_keys.add(foxway_sku)
                     total_found += 1
-                    logger.info(f"    ✓ 找到价格: {price_str}")
+                    logger.info(f"找到价格: {price_str}")
                 else:
-                    logger.warning(f"    ✗ 未找到")
+                    logger.warning(f"未找到")
                     total_missing += 1
                 
                 # 延迟避免请求过快

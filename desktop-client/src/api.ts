@@ -17,11 +17,9 @@ export const scraperApi = {
     return response.data.brands;
   },
 
-  async startScraping(brands: string[], scrapeAllSku: boolean): Promise<ApiResponse> {
+  async startScraping(brands: string[]): Promise<ApiResponse> {
     const response = await api.post<ApiResponse>('/api/scraper/start', {
       brands,
-      scrapeAllSku,
-      skuFile: scrapeAllSku ? 'md/sku.md' : undefined,
     });
     return response.data;
   },

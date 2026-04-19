@@ -106,10 +106,6 @@ API_POST_HEADERS = {
 }
 
 
-class mobileSearch():
-    def xxx():
-
-    
 def _normalize_brand_name(name: str) -> str:
     return re.sub(r"\s+", " ", (name or "").strip()).lower()
 
